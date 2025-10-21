@@ -31,7 +31,7 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "HW_can.hpp"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
