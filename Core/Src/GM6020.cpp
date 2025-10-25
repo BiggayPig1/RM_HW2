@@ -2,13 +2,11 @@
  * @Author: BiggayPig1 2443785165@qq.com
  * @Date: 2025-10-20 16:23:08
  * @LastEditors: BiggayPig1 2443785165@qq.com
- * @LastEditTime: 2025-10-21 08:40:17
+ * @LastEditTime: 2025-10-21 15:46:39
  * @FilePath: \HW2\Core\Src\GM6020.cpp
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
 #include "GM6020.hpp"
-
-GM6020 motor0(0, &hcan1);
 
 GM6020::GM6020(uint32_t id, CAN_HandleTypeDef* can)
     : id_(id), can_(can) {}
@@ -59,6 +57,10 @@ void GM6020::setInput(float current) {
     CAN_Send_Msg(can_, txBuf, txId(), 8);
 }
 
+float GM6020::getAngle(void) {
+    return angle_;
+}
+
 bool GM6020::encode(uint8_t* data) {
     if(id_ > 7) return false;
 
@@ -68,6 +70,7 @@ bool GM6020::encode(uint8_t* data) {
 
     return true;
 }
+
 bool GM6020::decode(uint8_t* data) {
     if(id_ > 7) return false;
 

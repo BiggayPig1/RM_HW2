@@ -28,6 +28,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <math.h>
+
+#include "motor_controller.hpp"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -42,13 +45,28 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
+#define TESTCONTROL
+//#define VELCONTROL
+//#define ANGLECONTROL
+
+
+#define A_vel (90.0f)
+#define Freq_vel (1)
+#define dt (0.001f)
+#define ANGLE_TOL (0.01f)
+#define HOLD_MS (1000)
 
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+static const float target_angles[] = {
+    -5.0f*M_PI/6, 5.0f*M_PI/6,
+    2.0f*M_PI/3, -2.0f*M_PI/3,
+    M_PI/4, -M_PI
+};
+static const int n_targets = sizeof(target_angles)/sizeof(target_angles[0]);
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -104,6 +122,7 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   CanFilter_Init(&hcan1);
+  HAL_TIM_Base_Start_IT(&htim6);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -164,7 +183,39 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+    if (htim->Instance == TIM6) {
+        HAL_IWDG_Refresh(&hiwdg);
+        #ifdef TESTCONTROL
+        setSpeedWrapper(30);
+        #endif
+        #ifdef VELCONTROL
+        static uint32_t counter = 0;
+        counter++;
+        float vel = A_vel * sinf(2.0f * M_PI * Freq_vel * dt * counter);
+        setSpeedWrapper(vel);
+        #endif
+        #ifdef ANGLECONTROL
+        static int index = 0;
+        static uint32_t hold_counter = 0;
 
+        float cur_angle = getAngleWrapper();
+        float tar_angle = target_angles[index];
+
+        if(fabsf(cur_angle - tar_angle) < ANGLE_TOL) {
+          hold_counter += 1;
+          if(hold_counter > HOLD_MS) {
+            index = (index + 1) % n_targets;
+            hold_counter = 0;
+          }
+        } else {
+          hold_counter = 0;
+          setAngleWrapper(target_angles[index]);
+        }
+        #endif
+    }
+}
 /* USER CODE END 4 */
 
 /**
