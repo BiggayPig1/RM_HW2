@@ -1,3 +1,11 @@
+/*
+ * @Author: BiggayPig1 2443785165@qq.com
+ * @Date: 2025-10-21 08:44:00
+ * @LastEditors: BiggayPig1 2443785165@qq.com
+ * @LastEditTime: 2025-10-25 11:17:05
+ * @FilePath: \HW2\Core\Src\pid.cpp
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 #include "pid.hpp"
 
 Pid::Pid(const PidParams &params)
@@ -14,7 +22,6 @@ PidParams Pid::getParams(void) {
 }
 
 void Pid::reset(void) {
-    datas_ = {};
     last_datas_ = {};
 }
 

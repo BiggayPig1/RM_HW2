@@ -16,6 +16,7 @@
 #include "HW_can.hpp"
 #include "stdint.h"
 #include "main.h"
+//#include "iwdg.h"
 
 /* Private macro -------------------------------------------------------------*/
 /* Private constants ---------------------------------------------------------*/
@@ -82,6 +83,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan) {
       HAL_OK) // 获得接收到的数据头和数据
   {
     if(rx_header.StdId == motor0.rxId()) {
+      //HAL_IWDG_Refresh(&hiwdg);
       motor0.decode(can_rx_data);
     }
   }

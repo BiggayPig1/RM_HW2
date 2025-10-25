@@ -28,9 +28,9 @@ class MotorController {
     float getAngle(void);
 
     private:
-    GM6020 motor_;
-    Pid speed_pid_;
-    Pid position_pid_;
+    GM6020 &motor_;
+    Pid &speed_pid_;
+    Pid &position_pid_;
     ControlMode mode_;
 };
 

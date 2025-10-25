@@ -2,7 +2,7 @@
  * @Author: BiggayPig1 2443785165@qq.com
  * @Date: 2025-10-20 16:23:08
  * @LastEditors: BiggayPig1 2443785165@qq.com
- * @LastEditTime: 2025-10-21 15:46:39
+ * @LastEditTime: 2025-10-25 16:20:46
  * @FilePath: \HW2\Core\Src\GM6020.cpp
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -64,9 +64,10 @@ float GM6020::getAngle(void) {
 bool GM6020::encode(uint8_t* data) {
     if(id_ > 7) return false;
 
+    uint32_t index = (id_ - 1) % 4 * 2;
     int16_t input_scaled = (int16_t) (input_ / 3.0f * 16384);
-    data[(id_ % 4) * 2] = (uint8_t) (input_scaled >> 8) & 0xFF;
-    data[(id_ % 4) * 2 + 1] = (uint8_t) (input_scaled & 0xFF);
+    data[index] = (uint8_t) (input_scaled >> 8) & 0xFF;
+    data[index + 1] = (uint8_t) (input_scaled & 0xFF);
 
     return true;
 }
