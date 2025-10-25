@@ -76,15 +76,21 @@ bool GM6020::decode(uint8_t* data) {
     if(id_ > 7) return false;
 
     int16_t angle_raw = (data[0] << 8) | data[1];
-    angle_ = angle_raw * 360.0f / 8192.0f;
+
+    volatile float& angle_ref = angle_;
+    volatile float& vel_ref = vel_;
+    volatile float& current_ref = current_;
+    volatile float& temp_ref = temp_;
+
+    angle_ref = angle_raw * 360.0f / 8192.0f;
 
     int16_t vel_raw = (data[2] << 8) | data[3];
-    vel_ = 6.0f * vel_raw;
+    vel_ref = 6.0f * vel_raw;
 
     int16_t current_raw = (data[4] << 8) | data[5];
-    current_ = current_raw / 16384.0f * 3.0f;
+    current_ref = current_raw / 16384.0f * 3.0f;
 
-    temp_ = (float) data[6];
+    temp_ref = (float) data[6];
 
     return true;
 }

@@ -2,7 +2,7 @@
  * @Author: BiggayPig1 2443785165@qq.com
  * @Date: 2025-10-21 08:44:00
  * @LastEditors: BiggayPig1 2443785165@qq.com
- * @LastEditTime: 2025-10-25 11:17:05
+ * @LastEditTime: 2025-10-25 21:10:57
  * @FilePath: \HW2\Core\Src\pid.cpp
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -31,10 +31,15 @@ float Pid::pidCalc(const float ref, const float fdb) {
     datas_.err = datas_.ref - datas_.fdb;
 
     datas_.pout = params_.Kp * datas_.err;
-    datas_.iout += params_.Ki * datas_.err;
+
+    datas_.iout += params_.Ki * (datas_.err + last_datas_.err) / 2.0f;
+
+
     datas_.dout = params_.Kd * (datas_.err - last_datas_.err);
 
-    datas_.output = datas_.pout + datas_.iout + datas_.dout;
+    datas_.output = datas_.pout;
+    datas_.output += datas_.iout;
+    datas_.output += datas_.dout;
 
     last_datas_ = datas_;
 

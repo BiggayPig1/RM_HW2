@@ -55,7 +55,7 @@
 #define ANGLE_TOL (0.01f)
 #define HOLD_MS (1000)
 
-float des_vel = 100.0f;
+float des_vel = 800.0f;
 
 /* USER CODE END PM */
 

@@ -35,11 +35,11 @@ class GM6020 {
     private:
     uint32_t id_;
     CAN_HandleTypeDef* can_;
-    float input_;
-    float angle_;
-    float vel_;
-    float current_;
-    float temp_;
+    volatile float input_;
+    volatile float angle_;
+    volatile float vel_;
+    volatile float current_;
+    volatile float temp_;
 };
 
 extern GM6020 motor0;

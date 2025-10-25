@@ -16,13 +16,13 @@ typedef struct _pidparams {
 } PidParams;
 
 typedef struct _piddata {
-    float ref;
-    float fdb;
-    float err;
-    float pout;
-    float iout;
-    float dout;
-    float output;
+    volatile float ref;
+    volatile float fdb;
+    volatile float err;
+    volatile float pout;
+    volatile float iout;
+    volatile float dout;
+    volatile float output;
 } PidData;
 
 class Pid {

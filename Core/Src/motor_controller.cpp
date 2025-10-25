@@ -11,7 +11,7 @@
 #include "pid.hpp"
 
 GM6020 motor0(1, &hcan1);
-Pid speed_pid({.Kp = 2e-5f, .Ki = 1e-7f, .Kd = 1e-6f});
+Pid speed_pid({.Kp = 2e-4f, .Ki = 1e-7f, .Kd = 2e-3f});
 Pid position_pid({.Kp = 0.2f, .Ki = 0.02f, .Kd = 0.01f});
 MotorController myMotor(motor0, speed_pid, position_pid, ControlMode::Speed);
 
