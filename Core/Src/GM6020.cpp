@@ -2,7 +2,7 @@
  * @Author: BiggayPig1 2443785165@qq.com
  * @Date: 2025-10-20 16:23:08
  * @LastEditors: BiggayPig1 2443785165@qq.com
- * @LastEditTime: 2025-10-25 16:20:46
+ * @LastEditTime: 2025-10-25 16:59:19
  * @FilePath: \HW2\Core\Src\GM6020.cpp
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -38,8 +38,8 @@ float GM6020::temp(void) {
 }
 
 void GM6020::setInput(float current) {
-    if (current > 16384.0f) current = 16384.0f;
-    if (current < -16384.0f) current = -16384.0f;
+    if (current > 3.0f) current = 3.0f;
+    if (current < -3.0f) current = -3.0f;
     input_ = current;
 
     uint8_t* txBuf = nullptr;

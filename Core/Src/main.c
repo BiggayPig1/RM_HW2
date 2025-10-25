@@ -55,6 +55,8 @@
 #define ANGLE_TOL (0.01f)
 #define HOLD_MS (1000)
 
+float des_vel = 100.0f;
+
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -67,7 +69,6 @@ static const float target_angles[] = {
 };
 static const int n_targets = sizeof(target_angles)/sizeof(target_angles[0]);
 
-volatile int can_function = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -192,10 +193,9 @@ void SystemClock_Config(void)
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
     if (htim->Instance == TIM6) {
-        can_function = 1;
         //HAL_IWDG_Refresh(&hiwdg);
         #ifdef TESTCONTROL
-        setSpeedWrapper(30);
+        setSpeedWrapper(des_vel);
         #endif
         #ifdef VELCONTROL
         static uint32_t counter = 0;
