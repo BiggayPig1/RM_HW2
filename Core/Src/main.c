@@ -44,18 +44,19 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-#define TESTCONTROL
+//#define TESTCONTROL
 //#define VELCONTROL
-//#define ANGLECONTROL
+#define ANGLECONTROL
 
 
-#define A_vel (90.0f)
-#define Freq_vel (1)
+#define A_vel (500.0f)
+#define Freq_vel (0.1f)
 #define dt (0.001f)
-#define ANGLE_TOL (0.01f)
-#define HOLD_MS (1000)
+#define ANGLE_TOL (3.0f)
+#define HOLD_MS (3000)
 
-float des_vel = 800.0f;
+float des_vel = 900.0f;
+float target_vel = 900.0f;
 
 /* USER CODE END PM */
 
@@ -63,9 +64,7 @@ float des_vel = 800.0f;
 
 /* USER CODE BEGIN PV */
 static const float target_angles[] = {
-    -5.0f*M_PI/6, 5.0f*M_PI/6,
-    2.0f*M_PI/3, -2.0f*M_PI/3,
-    M_PI/4, -M_PI
+    -150, 150, 60, 120, 45, -180
 };
 static const int n_targets = sizeof(target_angles)/sizeof(target_angles[0]);
 
@@ -200,17 +199,25 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
         #ifdef VELCONTROL
         static uint32_t counter = 0;
         counter++;
-        float vel = A_vel * sinf(2.0f * M_PI * Freq_vel * dt * counter);
-        setSpeedWrapper(vel);
+        target_vel = A_vel * sinf(2.0f * M_PI * Freq_vel * dt * counter) + des_vel;
+        setSpeedWrapper(target_vel);
         #endif
         #ifdef ANGLECONTROL
         static int index = 0;
         static uint32_t hold_counter = 0;
 
-        float cur_angle = getAngleWrapper();
-        float tar_angle = target_angles[index];
+        static float cur_angle;
+        static float tar_angle;
+        
+        cur_angle = getAngleWrapper();
+        tar_angle = target_angles[index];
+        tar_angle = fmodf(tar_angle + 360.0f, 360.0f);
 
-        if(fabsf(cur_angle - tar_angle) < ANGLE_TOL) {
+        float err = tar_angle - cur_angle;
+        if (err > 180.0f) err -= 360.0f;
+        if (err < -180.0f) err += 360.0f;
+
+        if(fabsf(err) < ANGLE_TOL) {
           hold_counter += 1;
           if(hold_counter > HOLD_MS) {
             index = (index + 1) % n_targets;
